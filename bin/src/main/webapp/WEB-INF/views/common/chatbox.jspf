@@ -1,0 +1,10 @@
+<div class="mn-chat" id="mnChat">
+ <button type="button" class="mn-chat-toggle" id="mnChatToggle" aria-label="Mở hỗ trợ tư vấn" aria-expanded="false"><span>Hỗ trợ tư vấn</span><i class="mn-online-dot"></i></button>
+ <section class="mn-chat-panel" id="mnChatPanel" aria-label="Chatbox hỗ trợ tự động" hidden>
+  <div class="mn-chat-head"><div class="mn-chat-avatar">M</div><div><strong>Trợ lý MEDNEX</strong><small>Tư vấn tự động · Không phải nhân viên trực tuyến</small></div><button type="button" id="mnChatClose" aria-label="Đóng chatbox">×</button></div>
+  <div class="mn-chat-messages" id="mnChatMessages" aria-live="polite"><div class="mn-bubble bot">Xin chào! Mình là trợ lý tự động của MEDNEX. Bạn muốn tìm hiểu về đặt lịch, chuyên khoa hay tài khoản?</div></div>
+  <div class="mn-chat-suggestions"><button type="button" data-chat-question="Cách đặt lịch khám?">Đặt lịch khám</button><button type="button" data-chat-question="Có những chuyên khoa nào?">Chuyên khoa</button><button type="button" data-chat-question="Đăng ký tài khoản thế nào?">Tài khoản</button></div>
+  <form class="mn-chat-form" id="mnChatForm"><input id="mnChatInput" autocomplete="off" maxlength="350" aria-label="Nhập câu hỏi" placeholder="Nhập câu hỏi của bạn..." required><button type="submit" aria-label="Gửi câu hỏi">Gửi</button></form>
+  <p class="mn-chat-disclaimer">Chat tự động theo câu hỏi thường gặp; không gửi dữ liệu đến nhân viên. Không nhập thông tin sức khỏe nhạy cảm hoặc dùng để hỏi cấp cứu.</p>
+ </section>
+</div>

@@ -1,0 +1,16 @@
+MEDNEX - CẤU TRÚC TƯƠNG TỰ DuAnTotNghiep-main
+
+1. src/main/java/controller: Servlet và bộ lọc (giữ nguyên).
+2. src/main/java/dao: truy vấn dữ liệu (giữ nguyên).
+3. src/main/java/model: lớp mô hình (giữ nguyên).
+4. src/main/java/util/Database.java: KẾT NỐI SQL SERVER (giữ nguyên).
+5. src/main/resources/README_DATABASE.txt: chỉ là hướng dẫn.
+6. src/main/webapp/assets/css|js|images: tập trung tài nguyên giao diện.
+7. src/main/webapp/WEB-INF/views: các JSP (home, login, register, booking...).
+8. src/main/webapp/WEB-INF/views/admin: giao diện quản trị.
+9. src/main/webapp/WEB-INF/views/common: header, footer, chatbox.
+10. src/main/webapp/index.jsp, login.jsp, register.jsp, admin-login.jsp, pages/*.jsp, admin/*.jsp: trang chuyển tiếp TƯƠNG THÍCH với Servlet Java cũ, đừng xóa.
+11. src/main/webapp/css|js|images: bản sao tương thích đường dẫn cũ, tài nguyên mới nên quản lý ở assets/.
+
+LƯU Ý: Tham khảo cách chia thư mục của DuAnTotNghiep-main, KHÔNG copy code JPA hay ứng dụng bán hàng vào MEDNEX.
+Không chỉnh sửa Java, SQL và Maven gốc. Không thêm chức năng DB mới.

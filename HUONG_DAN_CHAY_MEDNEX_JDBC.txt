@@ -1,0 +1,32 @@
+MEDNEX | JDBC / JSP / Servlet / SQL Server — Hướng dẫn chạy
+
+1) Database duy nhất: MEDNEX.
+   Mở SQL Server Management Studio, chạy database/MEDNEX_TONG_HOP.sql.
+   KHÔNG chạy file mednex_KHO_THUOC_CU_KHONG_CHAY.sql.txt, vì file cũ tạo MEDNEX_DB khác.
+2) Mở src/main/resources/dbconnect.properties.
+   Sửa db.host, db.port, db.name, db.user, db.password.
+   Dùng SQL Server Authentication: db.integratedSecurity=false; bật SQL Authentication và TCP/IP trên SQL Server, kiểm tra cổng.
+   db.password để trống CHỈ khi tài khoản SQL Server của bạn thực sự không có mật khẩu (không khuyến khích).
+   Có thể đặt biến môi trường MEDNEX_DB_PASSWORD thay vì ghi mật khẩu vào file.
+   Dùng Windows Authentication: db.integratedSecurity=true, thiết lập đúng Microsoft JDBC authentication DLL theo hệ điều hành.
+3) Trong Eclipse: File > Import > Maven > Existing Maven Projects, chọn thư mục này, rồi Maven > Update Project.
+4) Yêu cầu: JDK 17; Tomcat 11 (Jakarta Servlet 6.1); SQL Server; Maven dependencies tải được.
+5) Run on Server, mở http://localhost:8080/MEDNEX/ (context path thực tế tùy cấu hình Eclipse).
+
+CÁC CHỨC NĂNG CÓ JDBC:
+- Đăng ký và đăng nhập: dao/AccountDAO.java, bảng BenhNhan & TaiKhoan.
+- Quản lý và bán thuốc: dao/MedicineDAO.java, bảng Medicines & Sales.
+- Admin quản lý lịch: controller/AppointmentAdminServlet.java, truy cập /admin/appointments sau khi đăng nhập Admin.
+- Đặt lịch: controller/AppointmentServlet.java + dao/AppointmentDAO.java, bảng BacSi, BenhNhan, LichKham.
+  Đặt lịch có trạng thái 'Chờ xác nhận'. Các giờ 08:00/13:30 chỉ là mốc buổi khám dự kiến,
+  không kiểm tra xung đột lịch; cần nhân viên xác nhận trước khi coi là lịch chính thức.
+- Chatbox: FAQ tự động ở trình duyệt; không phải chat người thật và không phải AI.
+
+CẤU TRÚC:
+src/main/java/{controller,dao,model,util}
+src/main/resources/dbconnect.properties  <-- NƠI CHỈNH KẾT NỐI
+src/main/webapp/assets/{css,js,images}
+src/main/webapp/WEB-INF/views/{common,admin} và các trang JSP
+
+LƯU Ý: Đây là bản code đã sửa, nhưng cần chạy thử với SQL Server thật trên máy của bạn.
+Không commit dbconnect.properties chứa mật khẩu thật vào GitHub.

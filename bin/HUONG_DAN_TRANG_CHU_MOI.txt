@@ -1,0 +1,28 @@
+MEDNEX — TRANG CHỦ ĐỘNG PHONG CÁCH EDITORIAL
+==========================================
+Dựa trên tinh thần các mẫu giao diện hero/slider nhiều màu và typography lớn trong video tham khảo.
+
+PHẠM VI THAY ĐỔI
+- src/main/webapp/WEB-INF/views/home.jsp: thiết kế lại trang chủ hoàn toàn.
+- src/main/webapp/assets/css/mednex-home-motion.css: toàn bộ CSS trang chủ mới, scoped .mnx-home.
+- src/main/webapp/assets/js/mednex-home-motion.js: carousel 3 slide, nút trước/sau, tự chuyển 6.5 giây, tạm dừng, hiệu ứng khi cuộn, hỗ trợ reduced-motion.
+- Các trang /booking, /login.jsp, /register.jsp, admin và các file Java/JDBC/SQL vẫn giữ từ bản MEDNEX_JDBC_Giao_Dien_Trang_Trong.zip.
+
+ĐIỂM NỔI BẬT
+- Hero 3 concept xanh sage, hồng đào, tím lavender, được phối màu phẳng không gradient.
+- Chữ lớn, hình minh họa bác sĩ đang có trong dự án và các đồ họa SVG/CSS tự tạo.
+- Băng chữ chạy, 4 thẻ chuyên khoa tương tác, quy trình đặt lịch 3 bước, góc nội dung dạng editorial.
+- Menu dropdown, chatbox FAQ vẫn dùng từ bản trước.
+- Phần trang chủ không tự gửi lịch khám. Nút đặt lịch chuyển tới servlet /booking đang dùng JDBC thực tế.
+
+CÁCH CHẠY
+1. Import Existing Maven Projects trong Eclipse.
+2. Chỉnh src/main/resources/dbconnect.properties theo SQL Server của bạn.
+3. Chạy script SQL trong database/ nếu database chưa có.
+4. Run on Server bằng Tomcat 11 và JDK 17.
+5. Mở đường dẫn dự án để xem trang chủ. Để đổi thời gian slide, sửa const duration=6500 trong mednex-home-motion.js.
+
+LƯU Ý
+- File ảnh mednex-doctors.png là ảnh của dự án có sẵn. Nội dung hình minh họa của các slide còn lại dùng CSS/SVG nên không cần tải ảnh qua mạng.
+- Google Font Be Vietnam Pro tải khi có Internet, fallback Segoe UI/Arial; toàn bộ file lưu UTF-8.
+- Đã kiểm tra cú pháp JavaScript; chưa chạy được trình duyệt và SQL Server thực tế trong môi trường đóng gói.

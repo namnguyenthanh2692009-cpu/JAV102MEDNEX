@@ -1,0 +1,8 @@
+<footer class="public-footer"><div class="public-container footer-main">
+ <div class="footer-brand-col"><a class="public-brand footer-brand" href="${pageContext.request.contextPath}/"><b>MEDNEX</b><small>HEALTHCARE CENTER</small></a><p>Chăm sóc tận tâm, kết nối trải nghiệm y tế thuận tiện và hiện đại.</p></div>
+ <div><h4>KHÁM PHÁ</h4><a href="${pageContext.request.contextPath}/pages/specialties.jsp">Chuyên khoa</a><a href="${pageContext.request.contextPath}/pages/doctors.jsp">Đội ngũ bác sĩ</a><a href="${pageContext.request.contextPath}/pages/stories.jsp">Câu chuyện khách hàng</a><a href="${pageContext.request.contextPath}/pages/offers.jsp">Ưu đãi & gói khám</a></div>
+ <div><h4>HỖ TRỢ</h4><a href="${pageContext.request.contextPath}/booking">Đặt lịch khám</a><a href="${pageContext.request.contextPath}/booking">Hướng dẫn đặt hẹn</a><a href="${pageContext.request.contextPath}/pages/contact.jsp">Câu hỏi thường gặp</a><a href="${pageContext.request.contextPath}/pages/contact.jsp">Liên hệ tư vấn</a></div>
+ <div><h4>THÔNG TIN LIÊN HỆ</h4><p>Hotline: cập nhật theo đơn vị triển khai</p><p>Địa chỉ: cập nhật thông tin cơ sở</p><p>Giờ làm việc: vui lòng xác nhận khi đặt lịch</p></div>
+ </div><div class="footer-bottom"><div class="public-container"><span>© 2026 MEDNEX. Giao diện demo phục vụ học tập.</span><span>Privacy · Terms · Healthcare</span></div></div>
+</footer>
+<a class="floating-book" href="${pageContext.request.contextPath}/booking">Đặt lịch khám</a>

@@ -1,0 +1,9 @@
+MEDNEX premium homepage
+1. Import Maven Existing Maven Projects trong Eclipse.
+2. Chinh src/main/resources/dbconnect.properties.
+3. Chay Tomcat 11 va JDK 17.
+4. Thiet ke: WEB-INF/views/home.jsp + assets/css/mednex-home-premium.css.
+5. Font trang chu: Arial/Segoe UI/Tahoma, co ho tro dau tieng Viet ma khong can mang.
+6. web.xml dung bo loc UTF-8 cho request.
+7. Ctrl+F5 de xoa CSS cache neu van thay giao dien cu.
+8. Cac file Java JDBC va file SQL khong bi doi.

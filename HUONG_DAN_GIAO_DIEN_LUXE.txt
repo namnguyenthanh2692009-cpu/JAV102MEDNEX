@@ -1,0 +1,12 @@
+MEDNEX - GIAO DIEN LUXE (khong doi backend / JDBC / SQL)
+
+1. CSS: chi con 1 file  src/main/webapp/assets/css/mednex-luxe.css  (da xoa 5 file CSS cu chong nhau).
+   Moi mau/font nam o dau file, muc :root  (--ink, --ivory, --gold, --serif, --sans).
+2. FONT: Cormorant Garamond (tieu de) + Inter (noi dung), TU HOST trong assets/fonts/ -> khong can Internet,
+   co du bo dau tieng Viet (latin + latin-ext + vietnamese). Khong con link Google Fonts.
+3. JS chuyen dong: assets/js/mednex-luxe.js (hero 3 canh zoom/chuyen canh, parallax, anh hien dan).
+   Tat ca chuyen dong tu dong tat neu may bat "Reduce motion".
+4. Doi tgian chuyen canh hero: bien DUR (ms) trong mednex-luxe.js. Doi anh: thay assets/images/mednex-doctors.png
+   hoac them anh vao cac the <figure class="scene"> trong WEB-INF/views/home.jsp.
+5. Sau khi chep de len project: Clean + Run on Server, Ctrl+F5 de xoa cache CSS cu.
+6. Khong dong vao: servlet, DAO, model, form action/name, SQL.

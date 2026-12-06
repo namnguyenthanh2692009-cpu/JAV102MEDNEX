@@ -1,0 +1,51 @@
+/* MEDNEX - SQL Server schema
+   Run this script in SQL Server Management Studio.
+*/
+IF DB_ID(N'MEDNEX_DB') IS NULL CREATE DATABASE MEDNEX_DB;
+GO
+USE MEDNEX_DB;
+GO
+IF OBJECT_ID('dbo.Medicines','U') IS NULL
+BEGIN
+ CREATE TABLE dbo.Medicines(
+  id INT IDENTITY(1,1) PRIMARY KEY,
+  code NVARCHAR(30) NOT NULL UNIQUE,
+  name NVARCHAR(180) NOT NULL,
+  category NVARCHAR(100) NOT NULL,
+  manufacturer NVARCHAR(150) NOT NULL,
+  unit NVARCHAR(30) NOT NULL,
+  quantity INT NOT NULL CONSTRAINT DF_Medicines_quantity DEFAULT 0,
+  min_stock INT NOT NULL CONSTRAINT DF_Medicines_min_stock DEFAULT 10,
+  purchase_price DECIMAL(18,2) NOT NULL,
+  sale_price DECIMAL(18,2) NOT NULL,
+  expiry_date DATE NULL,
+  status NVARCHAR(20) NOT NULL CONSTRAINT DF_Medicines_status DEFAULT 'ACTIVE',
+  created_at DATETIME2 NOT NULL CONSTRAINT DF_Medicines_created DEFAULT SYSDATETIME()
+ );
+END;
+GO
+IF OBJECT_ID('dbo.Sales','U') IS NULL
+BEGIN
+ CREATE TABLE dbo.Sales(
+  id BIGINT IDENTITY(1,1) PRIMARY KEY,
+  medicine_id INT NOT NULL,
+  quantity INT NOT NULL,
+  unit_price DECIMAL(18,2) NOT NULL,
+  total_amount DECIMAL(18,2) NOT NULL,
+  sold_at DATETIME2 NOT NULL,
+  CONSTRAINT FK_Sales_Medicines FOREIGN KEY(medicine_id) REFERENCES dbo.Medicines(id)
+ );
+END;
+GO
+IF NOT EXISTS(SELECT 1 FROM dbo.Medicines)
+BEGIN
+ INSERT INTO dbo.Medicines(code,name,category,manufacturer,unit,quantity,min_stock,purchase_price,sale_price,expiry_date) VALUES
+ (N'MED001',N'Paracetamol 500mg',N'Giảm đau - hạ sốt',N'DHG Pharma',N'Hộp',240,30,12000,25000,'2027-08-18'),
+ (N'MED002',N'Amoxicillin 500mg',N'Kháng sinh',N'Imexpharm',N'Hộp',18,25,55000,85000,'2027-03-12'),
+ (N'MED003',N'Vitamin C 1000mg',N'Vitamin',N'DHG Pharma',N'Tuýp',156,20,26000,42000,'2027-11-20'),
+ (N'MED004',N'Oresol',N'Bù điện giải',N'Bidiphar',N'Hộp',8,20,9000,18000,'2027-01-15'),
+ (N'MED005',N'Loratadin 10mg',N'Chống dị ứng',N'Pymepharco',N'Hộp',92,20,18000,32000,'2027-09-04'),
+ (N'MED006',N'Cefixim 200mg',N'Kháng sinh',N'Traphaco',N'Hộp',64,15,68000,96000,'2026-12-28'),
+ (N'MED007',N'Natri Clorid 0,9%',N'Dung dịch',N'Pharmedic',N'Chai',195,30,7000,12000,'2027-10-10');
+END;
+GO

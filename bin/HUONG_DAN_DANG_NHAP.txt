@@ -1,0 +1,61 @@
+MEDNEX - ĐĂNG KÝ, ĐĂNG NHẬP VÀ KẾT NỐI SQL SERVER
+================================================
+
+1. SQL SERVER MANAGEMENT STUDIO (SSMS)
+- Mở database/MEDNEX_TONG_HOP.sql.
+- Execute toàn bộ file. Database MEDNEX được tạo nếu chưa tồn tại.
+- Script gồm 7 bảng bệnh viện gốc, TaiKhoan, Medicines, Sales và các procedure có sẵn.
+- Nếu MEDNEX đã có dữ liệu, các bảng đang tồn tại không bị xóa.
+- KHÔNG chạy database/mednex.sql cũ riêng vì nó sử dụng database MEDNEX_DB khác.
+
+2. CẤU HÌNH KẾT NỐI TRONG ECLIPSE
+- Import > Existing Maven Projects > chọn thư mục Mednex lichhen.
+- Java 17; Tomcat 11 (Jakarta Servlet 6.1), khớp pom.xml và Eclipse project hiện tại.
+- Maven > Update Project để tải driver mssql-jdbc.
+- Trong Eclipse > Servers > double-click Tomcat > Open launch configuration
+  > Arguments > VM arguments thêm (SỬA tên instance, tài khoản và mật khẩu):
+
+-Dmednex.db.url=jdbc:sqlserver://localhost:1433;databaseName=MEDNEX;encrypt=true;trustServerCertificate=true
+-Dmednex.db.user=sa
+-Dmednex.db.password=MAT_KHAU_SQL_CUA_BAN
+
+Nếu cấu hình VM arguments gây khó khăn, dùng biến môi trường thay thế:
+MEDNEX_DB_URL=jdbc:sqlserver://localhost:1433;databaseName=MEDNEX;encrypt=true;trustServerCertificate=true
+MEDNEX_DB_USER=sa
+MEDNEX_DB_PASSWORD=MAT_KHAU_SQL_CUA_BAN
+
+Chỉ dùng trustServerCertificate=true khi phát triển nội bộ.
+SQL Server phải bật TCP/IP, lắng nghe đúng cổng 1433, SQL Server Authentication phải bật nếu dùng sa.
+Nếu SQL Server có instance SQLEXPRESS hoặc cổng khác, điều chỉnh URL phù hợp.
+Không commit mật khẩu thật lên Git.
+
+3. CHẠY ỨNG DỤNG
+- Right-click project > Run As > Run on Server.
+- Truy cập http://localhost:8080/MEDNEX/
+- Đăng ký: /MEDNEX/register.jsp
+- Đăng nhập: /MEDNEX/login.jsp
+- Sau đăng ký, SQL tạo BenhNhan và TaiKhoan trong cùng transaction.
+- Mật khẩu mã hóa PBKDF2-SHA256 salt ngẫu nhiên; không lưu mật khẩu gốc.
+- Người dùng thường đăng nhập về trang chủ; Admin được chuyển đến dashboard.
+- Đăng xuất bằng nút Đăng xuất, gửi POST và hủy session.
+
+4. TẠO ADMIN ĐỂ VÀO TRANG QUẢN TRỊ
+- Đăng ký một tài khoản bình thường trước.
+- Trong SSMS, dùng quyền quản trị SQL Server thực hiện (đổi email thật):
+  USE MEDNEX;
+  UPDATE dbo.TaiKhoan SET vaiTro='ADMIN' WHERE email='admin@example.com';
+- Đăng xuất và đăng nhập lại để cập nhật vai trò mới.
+- Tuyệt đối không cho người dùng tự chọn ADMIN trên form đăng ký.
+
+5. KIỂM TRA DATABASE
+USE MEDNEX;
+SELECT maTK, hoTen, email, vaiTro, maBN, ngayTao FROM dbo.TaiKhoan;
+SELECT maBN, hoTen, email FROM dbo.BenhNhan;
+
+6. GIỚI HẠN
+- Form đặt lịch ở index.jsp vẫn là demo, chưa tạo lịch khám thật.
+- Chức năng quên mật khẩu và xác minh email chưa triển khai.
+- Project chưa kết nối trực tiếp đến SQL Server của máy bạn từ môi trường này;
+  cần cấu hình URL và chạy trên máy của bạn để xác nhận end-to-end.
+- Trước khi sử dụng thực tế cần thêm CSRF protection, rate limit, HTTPS,
+  audit log và luồng đặt lại mật khẩu an toàn.

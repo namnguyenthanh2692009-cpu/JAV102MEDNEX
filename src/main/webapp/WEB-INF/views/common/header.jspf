@@ -1,0 +1,15 @@
+<header class="public-header">
+ <div class="public-container header-inner">
+  <a class="public-brand" href="${pageContext.request.contextPath}/"><b>MEDNEX</b><small>HEALTHCARE CENTER</small></a>
+  <button class="public-menu-toggle" aria-label="Mở menu" aria-expanded="false">Menu</button>
+  <nav class="public-nav" aria-label="Điều hướng chính">
+   <a href="${pageContext.request.contextPath}/">Trang chủ</a>
+   <div class="nav-dropdown"><a href="${pageContext.request.contextPath}/pages/specialties.jsp" class="nav-parent">Chuyên khoa</a><div class="nav-submenu"><a href="${pageContext.request.contextPath}/pages/specialties.jsp#specialties">Tất cả chuyên khoa</a><a href="${pageContext.request.contextPath}/pages/specialties.jsp#tim-mach">Tim mạch</a><a href="${pageContext.request.contextPath}/pages/specialties.jsp#co-xuong-khop">Cơ xương khớp</a><a href="${pageContext.request.contextPath}/pages/specialties.jsp#nhi-khoa">Nhi khoa</a><a href="${pageContext.request.contextPath}/pages/specialties.jsp#tong-quat">Khám tổng quát</a></div></div>
+   <div class="nav-dropdown"><a href="${pageContext.request.contextPath}/pages/doctors.jsp" class="nav-parent">Bác sĩ</a><div class="nav-submenu"><a href="${pageContext.request.contextPath}/pages/doctors.jsp">Đội ngũ bác sĩ</a><a href="${pageContext.request.contextPath}/booking">Đặt hẹn với bác sĩ</a></div></div>
+   <div class="nav-dropdown"><a href="${pageContext.request.contextPath}/pages/stories.jsp" class="nav-parent">Khám phá</a><div class="nav-submenu"><a href="${pageContext.request.contextPath}/pages/stories.jsp">Câu chuyện sức khỏe</a><a href="${pageContext.request.contextPath}/pages/offers.jsp">Gói khám & ưu đãi</a><a href="${pageContext.request.contextPath}/pages/contact.jsp">Liên hệ & hỏi đáp</a></div></div>
+   <% if ("ADMIN".equals(session.getAttribute("accountRole"))) { %><a href="${pageContext.request.contextPath}/dashboard">Quản trị</a><% } %>
+   <% if (session.getAttribute("accountId") == null) { %><a href="${pageContext.request.contextPath}/login.jsp">Đăng nhập</a><a class="nav-signup" href="${pageContext.request.contextPath}/register.jsp">Đăng ký</a><% } else { %><span class="nav-username">Xin chào, <%= util.Html.escape(session.getAttribute("accountName")) %></span><form action="${pageContext.request.contextPath}/logout" method="post" class="nav-logout"><button type="submit">Đăng xuất</button></form><% } %>
+  </nav>
+  <a class="header-book" href="${pageContext.request.contextPath}/booking">Đặt lịch khám</a>
+ </div>
+</header>

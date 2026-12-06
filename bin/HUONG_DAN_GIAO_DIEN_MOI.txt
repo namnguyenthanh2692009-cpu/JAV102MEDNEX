@@ -1,0 +1,12 @@
+MEDNEX - NÂNG CẤP GIAO DIỆN (KHÔNG THAY ĐỔI BACKEND)
+
+1. Import project theo cách cũ trong Eclipse (Existing Maven Projects).
+2. Giữ nguyên pom.xml, servlet, DAO, model, database và cấu hình SQL Server.
+3. Run On Server (Tomcat 11 tương thích Jakarta Servlet).
+4. Trang chủ: / (index.jsp); trang con JSP: /pages/booking.jsp, /pages/specialties.jsp, /pages/doctors.jsp, /pages/stories.jsp, /pages/offers.jsp, /pages/contact.jsp.
+5. Menu: hover để mở danh mục (desktop), chạm để mở danh mục (mobile).
+6. Chatbox: trợ lý FAQ tự động chạy trình duyệt, không kết nối nhân viên và không lưu hội thoại.
+7. Form đặt lịch vẫn là DEMO giao diện gốc; chưa lưu SQL và không gửi yêu cầu thật.
+8. Ảnh local gốc: images/mednex-doctors.png. Ảnh trang câu chuyện là ảnh Unsplash từ URL, cần Internet để hiển thị; nếu offline thì nền màu vẫn hoạt động. Có thêm ảnh vector images/healthcare-illustration.svg.
+9. File mới: css/mednex-refresh.css, js/mednex-ui.js, pages/*.jsp, WEB-INF/views/includes/*.jspf.
+10. Phần quản trị được tăng cường CSS, không thay đổi các thao tác CRUD.

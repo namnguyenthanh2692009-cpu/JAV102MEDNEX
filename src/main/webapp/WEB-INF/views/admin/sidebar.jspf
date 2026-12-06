@@ -1,0 +1,6 @@
+<aside class="vip-sidebar"><a class="vip-brand" href="${pageContext.request.contextPath}/admin/medicines"><span><b>MEDNEX</b><small>HEALTHCARE PLATFORM</small></span></a>
+<div class="vip-nav-label">WORKSPACE</div><a class="vip-nav" href="${pageContext.request.contextPath}/admin/dashboard">Tổng quan</a>
+<div class="vip-nav-label">APPOINTMENTS</div><a class="vip-nav" href="${pageContext.request.contextPath}/admin/appointments">Quản lý lịch khám</a>
+<div class="vip-nav-label">PHARMACY</div><a class="vip-nav" href="${pageContext.request.contextPath}/admin/medicines">Quản lý thuốc</a><a class="vip-nav" href="${pageContext.request.contextPath}/pos">Quầy bán thuốc <em>POS</em></a><a class="vip-nav" href="${pageContext.request.contextPath}/alerts">Cảnh báo kho</a>
+<div class="vip-nav-label">ANALYTICS</div><a class="vip-nav" href="${pageContext.request.contextPath}/reports">Báo cáo & thống kê</a>
+<div class="vip-sidebar-bottom"><div class="vip-avatar">AD</div><div><b>Administrator</b><small>Quản trị hệ thống</small></div><form action="${pageContext.request.contextPath}/logout" method="post"><button type="submit" class="admin-logout-btn">Đăng xuất</button></form></div></aside>
